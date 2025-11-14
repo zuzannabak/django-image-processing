@@ -1,0 +1,41 @@
+<!-- imageapp/templates/imageapp/upload.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Image</title>
+</head>
+<body>
+<h1>Upload an Image</h1>
+
+{% if success %}
+  <div style="border: 1px solid #28a745; padding: 10px; background-color: #e6ffe6;">
+    Image uploaded successfully! <br>
+    <strong>Filename:</strong> {{ filename }} <br>
+    <strong>Filter applied:</strong> {{ filter }}
+  </div>
+  <h3>Preview:</h3>
+  <p>Original:</p>
+  <img src="{{ original_image_url }}" style="max-width: 300px; border: 1px solid #ccc;">
+  <p>Processed:</p>
+  <img src="{{ processed_image_url }}" style="max-width: 300px; border: 1px solid #ccc;">
+  <br><br>
+  <a href="{{ processed_image_url }}" download>Download Processed Image</a>
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <label for="id_filter_choice">Choose a filter:</label>
+  <select name="filter_choice" id="id_filter_choice">
+    <option value="gray">Gray</option>
+    <option value="sepia">Sepia</option>
+    <option value="poster">Poster</option>
+    <option value="blur">Blur</option>
+    <option value="edge">Edge</option>
+    <option value="solar">Solar</option>
+  </select>
+  <br><br>
+  <button type="submit">Upload & Process</button>
+</form>
+</body>
+</html>

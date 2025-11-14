@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Processed Image</title>
+</head>
+<body>
+    <h1>Processed Image</h1>
+    {% if image.processed_image %}
+        <img src="{{ image.processed_image.url }}" alt="processed image"/>
+        <p>
+          <a href="{{ image.processed_image.url }}" download>Download Processed Image</a>
+        </p>
+    {% else %}
+        <p>No processed image available.</p>
+    {% endif %}
+</body>
+</html>
